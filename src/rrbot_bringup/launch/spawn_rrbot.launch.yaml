@@ -1,0 +1,31 @@
+launch:
+  - arg:
+      name: "world"
+      default: "empty"
+
+  - arg:
+      name: "model_name"
+      default: "rrbot"
+
+  - arg:
+      name: "model_file"
+      default: "$(find-pkg-share rrbot_description)/models/rrbot/model.sdf"
+
+  - arg:
+      name: "x"
+      default: "0.0"
+
+  - arg:
+      name: "y"
+      default: "0.0"
+
+  - arg:
+      name: "z"
+      default: "0.0"
+
+    #spawn rrbot into gz sim
+  - node:
+      pkg: "ros_gz_sim"
+      exec: "create"
+      output: screen
+      args: "-world $(var world) -file $(var model_file) -name $(var model_name) -x $(var x) -y $(var y) -z $(var z)"
