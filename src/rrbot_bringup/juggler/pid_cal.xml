@@ -1,15 +1,16 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <root>
- <tabbed_widget parent="main_window" name="Main Window">
-  <Tab containers="1" tab_name="tab1">
+ <tabbed_widget name="Main Window" parent="main_window">
+  <Tab tab_name="tab1" containers="1">
    <Container>
-    <DockSplitter sizes="1" orientation="-" count="1">
+    <DockSplitter count="1" sizes="1" orientation="-">
      <DockArea name="...">
-      <plot mode="TimeSeries" flip_x="false" flip_y="false" line_width="1.0">
-       <range top="3.500000" left="185.697752" right="196.039874" bottom="-3.500000"/>
-       <limitY min="-3.5" max="3.5"/>
-       <curve color="#1f77b4" name="/joint_states/joint1/position"/>
-       <curve color="#b41f31" name="/setpoint/data"/>
+      <plot line_width="1.0" flip_x="false" flip_y="false" mode="TimeSeries">
+       <range bottom="-3.500000" right="56.112902" left="46.113451" top="3.500000"/>
+       <limitY max="3.5" min="-3.5"/>
+       <curve color="#d62728" name="/setpoint/data"/>
+       <curve color="#1ac938" name="/joint_states/joint1/position"/>
+       <curve color="#ff7f0e" name="error"/>
       </plot>
      </DockArea>
     </DockSplitter>
@@ -58,7 +59,16 @@
  <previouslyLoaded_Datafiles/>
  <previouslyLoaded_Streamer name="ROS2 Topic Subscriber"/>
  <!-- - - - - - - - - - - - - - - -->
- <customMathEquations/>
+ <customMathEquations>
+  <snippet name="error">
+   <global></global>
+   <function>return value - v1</function>
+   <linked_source>/joint_states/joint1/position</linked_source>
+   <additional_sources>
+    <v1>/setpoint/data</v1>
+   </additional_sources>
+  </snippet>
+ </customMathEquations>
  <snippets/>
  <!-- - - - - - - - - - - - - - - -->
 </root>

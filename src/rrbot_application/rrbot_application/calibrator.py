@@ -38,7 +38,6 @@ class StepGuiNode(Node):
         msg.data = value
         self.publisher_.publish(msg)
         self.current_value = value
-        self.get_logger().info(f'Published setpoint: {value}')
 
 
 def ros_spin(node: Node):

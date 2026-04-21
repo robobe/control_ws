@@ -4,6 +4,7 @@ from typing import cast
 
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_default
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64
 
@@ -40,18 +41,22 @@ class JointStateForceController(Node):
             ),
         )
 
-        self._cmd_force_pub = self.create_publisher(Float64, TOPIC_CMD_FORCE, 10)
+        self._cmd_force_pub = self.create_publisher(
+            Float64,
+            TOPIC_CMD_FORCE,
+            qos_profile_default,
+        )
         self._joint_state_sub = self.create_subscription(
             JointState,
             TOPIC_JOINT_STATES,
             self._joint_state_callback,
-            10,
+            qos_profile_default,
         )
         self._setpoint_sub = self.create_subscription(
             Float64,
             TOPIC_SETPOINT,
             self._setpoint_callback,
-            10,
+            qos_profile_default,
         )
 
         self.get_logger().info(
@@ -62,9 +67,7 @@ class JointStateForceController(Node):
         self._target_position = msg.data
         self._pid.reset()
         self._last_time = None
-        self.get_logger().info(
-            f"Updated target position from setpoint topic to {self._target_position:.3f}."
-        )
+        
 
     def _joint_state_callback(self, msg: JointState) -> None:
         joint_names = cast(list[str], msg.name)
