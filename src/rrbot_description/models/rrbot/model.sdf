@@ -93,6 +93,17 @@
     </link>
 
 
+    <plugin filename="gz-sim-joint-state-publisher-system"
+      name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+      <joint_name>joint1</joint_name>
+    </plugin>
+
+    <plugin
+      filename="gz-sim-apply-joint-force-system"
+      name="gz::sim::systems::ApplyJointForce">
+      <joint_name>joint1</joint_name>
+    </plugin>
 
     <joint name='world_joint' type='fixed'>
       <parent>world</parent>

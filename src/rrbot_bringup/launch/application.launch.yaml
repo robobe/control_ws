@@ -1,0 +1,27 @@
+launch:
+  - node:
+      pkg: "rrbot_application"
+      exec: "main.py"
+      name: "rrbot_force_controller"
+      output: screen
+      param:
+        - from: "$(find-pkg-share rrbot_bringup)/config/rrbot_pid.yaml"
+
+  - node:
+      pkg: "rrbot_application"
+      exec: "calibrator.py"
+      name: "rrbot_calibrator"
+      output: screen
+
+  - node:
+      pkg: "rqt_reconfigure"
+      exec: "rqt_reconfigure"
+      name: "rqt_reconfigure"
+      output: screen
+
+  - node:
+      pkg: "plotjuggler"
+      exec: "plotjuggler"
+      name: "plotjuggler"
+      output: screen
+      args: "--layout $(find-pkg-share rrbot_bringup)/juggler/pid_cal.xml"

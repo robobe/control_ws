@@ -1,0 +1,6 @@
+rrbot_force_controller:
+  ros__parameters:
+    kp: 100.0
+    ki: 50.0
+    kd: 10.0
+    max_force: 150.0

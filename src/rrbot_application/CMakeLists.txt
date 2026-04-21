@@ -16,6 +16,7 @@ ament_python_install_package(${PROJECT_NAME})
 
 set(NODES
   ${PROJECT_NAME}/main.py
+  ${PROJECT_NAME}/calibrator.py
 )
 
 install(PROGRAMS ${NODES}
