@@ -8,6 +8,8 @@ A ROS 2 workspace containing the following packages:
 
 ## Setup
 
+zellij
+
 1. Source ROS 2:
    ```bash
    source /opt/ros/jazzy/setup.bash
@@ -27,3 +29,8 @@ Launch Gazebo and the bridge with:
 ```bash
 ros2 launch rrbot_bringup gz.launch.yaml
 ```
+
+### PID calibration
+
+
+
